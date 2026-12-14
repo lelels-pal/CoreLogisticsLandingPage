@@ -80,8 +80,8 @@ export function LandingNav() {
             "relative rounded-full px-3 sm:px-3.5 py-1.5 flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-2 sm:gap-4 transition-[box-shadow,background-color,border-color] duration-300",
             "backdrop-blur-2xl backdrop-saturate-150 border",
             scrolled
-              ? "bg-white/85 dark:bg-[#080f1f]/88 border-[var(--cl-border-strong)] shadow-[0_20px_50px_-14px_rgba(0,0,0,0.45),inset_0_1px_0_var(--cl-highlight)]"
-              : "bg-white/74 dark:bg-[#080f1f]/78 border-[var(--cl-border)] shadow-[0_12px_34px_-12px_rgba(0,0,0,0.28),inset_0_1px_0_var(--cl-highlight)]",
+              ? "bg-[var(--cl-nav-bg-scrolled)] border-[var(--cl-border-strong)] shadow-[var(--cl-shadow-md),inset_0_1px_0_var(--cl-highlight)]"
+              : "bg-[var(--cl-nav-bg)] border-[var(--cl-border)] shadow-[var(--cl-shadow-sm),inset_0_1px_0_var(--cl-highlight)]",
           )}
         >
           {/* Specular top rim */}
@@ -120,7 +120,7 @@ export function LandingNav() {
             <button
               type="button"
               onClick={() => toggleColorScheme()}
-              className="w-9 h-9 rounded-full inline-flex items-center justify-center border border-[var(--cl-border)] bg-black/[0.03] dark:bg-white/[0.05] text-foreground hover:border-[var(--cl-blue)] hover:bg-black/[0.06] dark:hover:bg-white/[0.09] transition-all cursor-pointer"
+              className="w-9 h-9 rounded-full inline-flex items-center justify-center border border-[var(--cl-border)] bg-[var(--cl-nav-control-bg)] text-foreground hover:border-[var(--cl-blue)] hover:bg-[var(--cl-nav-lens)] transition-all cursor-pointer"
             >
               <span className="theme-show-when-light">
                 <Moon className="w-4 h-4" aria-hidden="true" />
@@ -151,7 +151,7 @@ export function LandingNav() {
               aria-controls="mobile-nav-drawer"
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="lg:hidden w-9 h-9 rounded-full inline-flex items-center justify-center border border-[var(--cl-border)] bg-black/[0.03] dark:bg-white/[0.05] text-foreground cursor-pointer"
+              className="lg:hidden w-9 h-9 rounded-full inline-flex items-center justify-center border border-[var(--cl-border)] bg-[var(--cl-nav-control-bg)] text-foreground cursor-pointer"
             >
               {mobileOpen ? (
                 <X className="w-4 h-4" aria-hidden="true" />
@@ -180,7 +180,7 @@ export function LandingNav() {
                         "flex items-center justify-between px-3.5 py-2.5 rounded-[12px] text-sm font-semibold no-underline transition-colors",
                         isActive
                           ? "bg-[color-mix(in_srgb,var(--cl-blue)_14%,transparent)] text-[var(--cl-blue)]"
-                          : "text-foreground hover:bg-black/[0.04] dark:hover:bg-white/[0.06]",
+                          : "text-foreground hover:bg-[var(--cl-nav-lens)]",
                       )}
                     >
                       <span>{item.label}</span>

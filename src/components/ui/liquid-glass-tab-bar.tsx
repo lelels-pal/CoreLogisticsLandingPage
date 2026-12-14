@@ -214,10 +214,8 @@ export function LiquidGlassTabBar({
         aria-hidden="true"
         className={cn(
           "pointer-events-none absolute top-1 bottom-1 left-0 rounded-full opacity-0 will-change-transform origin-center transition-opacity duration-200",
-          "bg-black/[0.06] dark:bg-white/[0.11]",
-          "border border-black/[0.06] dark:border-white/[0.14]",
-          "shadow-[0_2px_10px_-2px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.65)]",
-          "dark:shadow-[0_4px_14px_-4px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.16)]",
+          "bg-[var(--cl-nav-lens)] border border-[var(--cl-nav-lens-border)]",
+          "shadow-[0_2px_10px_-2px_rgba(15,23,42,0.12),inset_0_1px_0_var(--cl-highlight)]",
         )}
       />
 

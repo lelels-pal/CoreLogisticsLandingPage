@@ -47,6 +47,12 @@
   --cl-error-ink: #b91c1c;
   --cl-valid-ink: #157a34;
 
+  --cl-nav-bg: rgba(255, 255, 255, 0.78);
+  --cl-nav-bg-scrolled: rgba(255, 255, 255, 0.92);
+  --cl-nav-lens: rgba(15, 23, 42, 0.065);
+  --cl-nav-lens-border: rgba(15, 23, 42, 0.08);
+  --cl-nav-control-bg: rgba(15, 23, 42, 0.04);
+
   @media (prefers-color-scheme: dark) {
     --cl-bg: #000000;
     --cl-surface: rgba(15, 23, 42, 0.66);
@@ -78,6 +84,12 @@
     --cl-error-bg: rgba(248, 113, 113, 0.12);
     --cl-error-ink: #fca5a5;
     --cl-valid-ink: #4ade80;
+
+    --cl-nav-bg: rgba(8, 15, 31, 0.8);
+    --cl-nav-bg-scrolled: rgba(8, 15, 31, 0.9);
+    --cl-nav-lens: rgba(255, 255, 255, 0.11);
+    --cl-nav-lens-border: rgba(255, 255, 255, 0.14);
+    --cl-nav-control-bg: rgba(255, 255, 255, 0.06);
   }
 
   /* Explicit color-scheme override reflected from <meta name="color-scheme"> */
@@ -113,6 +125,12 @@
     --cl-error-bg: rgba(215, 0, 21, 0.08);
     --cl-error-ink: #b91c1c;
     --cl-valid-ink: #157a34;
+
+    --cl-nav-bg: rgba(255, 255, 255, 0.78);
+    --cl-nav-bg-scrolled: rgba(255, 255, 255, 0.92);
+    --cl-nav-lens: rgba(15, 23, 42, 0.065);
+    --cl-nav-lens-border: rgba(15, 23, 42, 0.08);
+    --cl-nav-control-bg: rgba(15, 23, 42, 0.04);
   }
 
   &:has(> head > meta[name="color-scheme"][content="dark"]) {
@@ -147,6 +165,12 @@
     --cl-error-bg: rgba(248, 113, 113, 0.12);
     --cl-error-ink: #fca5a5;
     --cl-valid-ink: #4ade80;
+
+    --cl-nav-bg: rgba(8, 15, 31, 0.8);
+    --cl-nav-bg-scrolled: rgba(8, 15, 31, 0.9);
+    --cl-nav-lens: rgba(255, 255, 255, 0.11);
+    --cl-nav-lens-border: rgba(255, 255, 255, 0.14);
+    --cl-nav-control-bg: rgba(255, 255, 255, 0.06);
   }
 
   accent-color: var(--cl-blue);
