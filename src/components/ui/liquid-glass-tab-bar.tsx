@@ -24,7 +24,7 @@ export interface LiquidGlassTabBarProps {
   labels?: [string, string, string];
   /** Tab selected on mount when uncontrolled (0-based). */
   defaultIndex?: number;
-  /** Controlled active tab index. */
+  /** Controlled active tab index (-1 means none active). */
   activeIndex?: number;
   /** Called when a tab is clicked. */
   onChange?: (index: number) => void;
@@ -42,9 +42,9 @@ const DEFAULT_ICONS: [ReactNode, ReactNode, ReactNode] = [
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
-// Damped spring: ~12% overshoot, smooth liquid settle
-const DAMPING_RATIO = 0.56;
-const NATURAL_FREQ = 10.2;
+// Damped spring: crisp settle with subtle liquid glide
+const DAMPING_RATIO = 0.68;
+const NATURAL_FREQ = 11.5;
 const DAMPED_FREQ = NATURAL_FREQ * Math.sqrt(1 - DAMPING_RATIO * DAMPING_RATIO);
 const SPRING_K = DAMPING_RATIO / Math.sqrt(1 - DAMPING_RATIO * DAMPING_RATIO);
 
@@ -75,19 +75,22 @@ export function LiquidGlassTabBar({
     }));
 
   const clampIndex = (idx: number) =>
-    Math.max(0, Math.min(resolvedItems.length - 1, idx));
+    idx < 0 ? -1 : Math.min(resolvedItems.length - 1, idx);
 
   const [internalIndex, setInternalIndex] = useState(() =>
     clampIndex(defaultIndex),
   );
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+
   const currentIndex =
     activeIndex !== undefined ? clampIndex(activeIndex) : internalIndex;
+  const visualIndex = hoveredIndex !== null ? hoveredIndex : currentIndex;
 
   const trackRef = useRef<HTMLDivElement>(null);
   const lensRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
-  const currentIndexRef = useRef(currentIndex);
-  currentIndexRef.current = currentIndex;
+  const visualIndexRef = useRef(visualIndex);
+  visualIndexRef.current = visualIndex;
 
   const lensState = useRef<{ x: number; w: number; ready: boolean }>({
     x: 0,
@@ -96,17 +99,27 @@ export function LiquidGlassTabBar({
   });
   const rafRef = useRef<number>(0);
 
-  const applyLens = (x: number, w: number, stretch = 0) => {
+  const applyLens = (x: number, w: number, visible = true, stretch = 0) => {
     const lens = lensRef.current;
     if (!lens) return;
-    const scaleX = 1 + stretch * 0.06;
-    const scaleY = 1 - stretch * 0.025;
+    if (!visible || w <= 0) {
+      lens.style.opacity = "0";
+      return;
+    }
+    const scaleX = 1 + stretch * 0.04;
+    const scaleY = 1 - stretch * 0.02;
     lens.style.transform = `translate3d(${x}px, 0, 0) scale(${scaleX}, ${scaleY})`;
     lens.style.width = `${w}px`;
-    lens.style.opacity = w > 0 ? "1" : "0";
+    lens.style.opacity = "1";
   };
 
   const animateToIndex = (idx: number, immediate = false) => {
+    if (idx < 0) {
+      cancelAnimationFrame(rafRef.current);
+      applyLens(lensState.current.x, lensState.current.w, false, 0);
+      return;
+    }
+
     const target = itemRefs.current[idx];
     if (!target) return;
 
@@ -122,7 +135,7 @@ export function LiquidGlassTabBar({
 
     if (immediate || reduceMotion || !lensState.current.ready) {
       lensState.current = { x: toX, w: toW, ready: true };
-      applyLens(toX, toW, 0);
+      applyLens(toX, toW, true, 0);
       return;
     }
 
@@ -130,7 +143,7 @@ export function LiquidGlassTabBar({
     const fromW = lensState.current.w;
     if (Math.abs(toX - fromX) < 0.5 && Math.abs(toW - fromW) < 0.5) {
       lensState.current = { x: toX, w: toW, ready: true };
-      applyLens(toX, toW, 0);
+      applyLens(toX, toW, true, 0);
       return;
     }
 
@@ -139,14 +152,14 @@ export function LiquidGlassTabBar({
 
     const tick = (now: number) => {
       const elapsed = (now - t0) / 1000;
-      const p = elapsed > 1.25 ? 1 : sampleSpring(elapsed);
+      const p = elapsed > 1.1 ? 1 : sampleSpring(elapsed);
       const nextX = fromX + (toX - fromX) * p;
       const nextW = fromW + (toW - fromW) * p;
       const velocity = Math.min(1, Math.abs(nextX - prevX) / 28);
       prevX = nextX;
 
       lensState.current = { x: nextX, w: nextW, ready: true };
-      applyLens(nextX, nextW, p === 1 ? 0 : velocity);
+      applyLens(nextX, nextW, true, p === 1 ? 0 : velocity);
 
       if (p !== 1) {
         rafRef.current = requestAnimationFrame(tick);
@@ -157,8 +170,8 @@ export function LiquidGlassTabBar({
   };
 
   useIsomorphicLayoutEffect(() => {
-    animateToIndex(currentIndex, !lensState.current.ready);
-  }, [currentIndex, resolvedItems.length]);
+    animateToIndex(visualIndex, !lensState.current.ready);
+  }, [visualIndex, resolvedItems.length]);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -169,7 +182,7 @@ export function LiquidGlassTabBar({
       const nextWidth = track.clientWidth;
       if (nextWidth === lastWidth) return;
       lastWidth = nextWidth;
-      animateToIndex(currentIndexRef.current, true);
+      animateToIndex(visualIndexRef.current, true);
     });
     ro.observe(track);
 
@@ -189,67 +202,38 @@ export function LiquidGlassTabBar({
   return (
     <div
       ref={trackRef}
+      onMouseLeave={() => setHoveredIndex(null)}
       className={cn(
-        "relative inline-flex items-center p-1 rounded-[16px] border border-[var(--cl-border)]",
-        "bg-black/[0.04] dark:bg-white/[0.035]",
-        "shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)] dark:shadow-[inset_0_1px_3px_rgba(0,0,0,0.5)]",
+        "relative inline-flex items-center gap-0.5 p-1 rounded-full",
         className,
       )}
     >
-      {/* Sliding Liquid-Glass Lens */}
+      {/* Subtle Frosted Glass Pill Lens */}
       <div
         ref={lensRef}
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute top-1 bottom-1 left-0 rounded-[12px] opacity-0 will-change-transform origin-center",
-          "bg-gradient-to-b from-white/55 via-white/25 to-white/40",
-          "dark:from-white/[0.15] dark:via-white/[0.04] dark:to-white/[0.10]",
-          "backdrop-blur-xl backdrop-saturate-[180%] backdrop-brightness-110",
-          "shadow-[0_6px_20px_-6px_rgba(10,14,20,0.28),inset_0_0_10px_rgba(255,255,255,0.08)]",
-          "dark:shadow-[0_8px_24px_-6px_rgba(0,0,0,0.55),inset_0_0_12px_rgba(255,255,255,0.05)]",
+          "pointer-events-none absolute top-1 bottom-1 left-0 rounded-full opacity-0 will-change-transform origin-center transition-opacity duration-200",
+          "bg-black/[0.06] dark:bg-white/[0.11]",
+          "border border-black/[0.06] dark:border-white/[0.14]",
+          "shadow-[0_2px_10px_-2px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.65)]",
+          "dark:shadow-[0_4px_14px_-4px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.16)]",
         )}
-      >
-        {/* Top specular glass sheen */}
-        <div
-          className="absolute inset-x-2 top-[1px] h-[42%] rounded-t-[10px] opacity-80 dark:opacity-55"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 100%)",
-          }}
-        />
-        {/* Chromatic aberration edge fringe */}
-        <div
-          className="absolute inset-0 rounded-[12px]"
-          style={{
-            boxShadow:
-              "inset 2px 0 3px -1px rgba(80,145,255,0.75), inset -2px 0 3px -1px rgba(155,115,255,0.65)",
-            WebkitMask:
-              "linear-gradient(90deg, #000 0 14px, transparent 30px calc(100% - 30px), #000 calc(100% - 14px))",
-            mask: "linear-gradient(90deg, #000 0 14px, transparent 30px calc(100% - 30px), #000 calc(100% - 14px))",
-          }}
-        />
-        {/* Specular glass rim */}
-        <div
-          className="absolute inset-0 rounded-[12px]"
-          style={{
-            boxShadow:
-              "inset 0 0 0 1px rgba(255,255,255,0.34), inset 0 1.5px 1px -0.5px rgba(255,255,255,0.85), inset 0 -1.5px 1px -0.5px rgba(255,255,255,0.35)",
-          }}
-        />
-      </div>
+      />
 
       {/* Tab Items */}
       {resolvedItems.map((item, idx) => {
         const isActive = idx === currentIndex;
+        const isHighlighted = idx === visualIndex;
         const sharedClass = cn(
-          "relative z-10 inline-flex items-center justify-center gap-1.5 rounded-[12px] no-underline whitespace-nowrap select-none cursor-pointer",
-          "transition-[color,text-shadow,transform] duration-300 ease-out focus-visible:outline-2 focus-visible:outline-[#4678ff] focus-visible:outline-offset-2",
+          "relative z-10 inline-flex items-center justify-center gap-1.5 rounded-full no-underline whitespace-nowrap select-none cursor-pointer",
+          "transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[var(--cl-blue)] focus-visible:outline-offset-2",
           variant === "stacked"
             ? "flex-col px-4 py-2 text-xs font-medium"
-            : "px-3.5 py-1.5 text-[13px] font-semibold",
-          isActive
-            ? "text-foreground"
-            : "text-muted-foreground hover:text-foreground",
+            : "px-3.5 py-1.5 text-[13px]",
+          isHighlighted
+            ? "text-foreground font-semibold"
+            : "text-muted-foreground font-medium hover:text-foreground",
         );
 
         const content = (
@@ -257,7 +241,7 @@ export function LiquidGlassTabBar({
             {item.icon ? (
               <span
                 className={cn(
-                  "inline-flex items-center justify-center transition-transform duration-300",
+                  "inline-flex items-center justify-center transition-transform duration-200",
                   isActive && variant === "stacked" && "-translate-y-0.5",
                 )}
               >
@@ -277,6 +261,7 @@ export function LiquidGlassTabBar({
               }}
               href={item.href}
               aria-current={isActive ? "location" : undefined}
+              onMouseEnter={() => setHoveredIndex(idx)}
               onClick={() => handleSelect(idx)}
               className={sharedClass}
             >
@@ -293,6 +278,7 @@ export function LiquidGlassTabBar({
               itemRefs.current[idx] = el;
             }}
             aria-pressed={isActive}
+            onMouseEnter={() => setHoveredIndex(idx)}
             onClick={() => handleSelect(idx)}
             className={sharedClass}
           >
