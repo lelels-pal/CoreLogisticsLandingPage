@@ -1,0 +1,38 @@
+# CoreLogistics
+
+> CoreLogistics is a unified distribution site operations platform by Stratacore that runs Control Tower, Gate & Yard, Warehouse Floor, and Driver Cab on one shared live operational record and live site map.
+
+## Overview
+
+Distribution sites often run on disconnected tools for dispatch, gate check-in, warehouse floor work, and driver communication. CoreLogistics connects all four stations on one real-time operational record so every trip, yard slot, dock door, and handling unit stays synchronized across teams.
+
+## Four Role-Built Stations
+
+- **Control Tower** (Planners & Dispatchers): Live spatial site map (Standard, Heat, Flow, 3D Twin, DVR Replay), five-column dispatch pipeline with waybill generation and operator nudges, fleet management, site layout designer, and analytics.
+- **Gate & Yard** (Yard Guards & Gate Operators): Fast plate check-in and check-out for standing booths and tablets, real-time yard slot and dock door assignment, and automatic detention/overtime alerts.
+- **Warehouse Floor** (Floor Leads & Receivers): Dedicated Receive, Sort, Putaway, Pick & Stage, Load, and Stock workflows with SKU progress bars, handling unit tracking, cold-chain/expiry watch, and rack bin capacity.
+- **Driver Cab** (Fleet Drivers): Turn-by-turn route view, geofenced stops, dispatch notes, digital waybill, problem reporting, and arrival/e-POD confirmation writing back to the shared trip record.
+
+## Spatial Intelligence
+
+- **3D Site Twin**: Interactive Three.js yard and dock view driven directly by live yard and dock occupancy with Iso, Yard, Racks, and Top camera presets.
+- **DVR Replay**: Rewind operational history on the site map at 1x, 4x, or 10x speed to audit detention disputes, shift bottlenecks, and handoffs without scrubbing CCTV.
+- **Site Designer**: Paint gates, dock doors, yard slots, staging lanes, offices, and storage racks (Ambient, Bulky, Cold chain, Hazmat zones) without code, syncing derived locations across Control Tower, Gate, and 3D Twin.
+
+## Agentic Copilot
+
+- Monitors live trip issues, dispatches, departures, arrivals, stop handoffs, and completions.
+- Explains severity, root cause, impact, and proposed effects with 1-Click Apply that re-checks live facts and rejects stale revisions.
+- Scoped Auto-Pilot executes only low and medium appointment reschedules; dock swaps and high or critical disruptions remain with Control Tower planners.
+- Read-only operational Q&A chat cites live records and links directly to Dispatch or the Live Site.
+
+## Onboarding & Deployment
+
+CoreLogistics is onboarded through a four-stage consultation: Operational Discovery, Site Map & Role Modeling in Site Designer, Guided Station Pilot on real hardware, and Full Site Rollout.
+
+## Links
+
+- [Landing Page](%SITE_URL%/)
+- [Full Reference for LLMs](%SITE_URL%/llms-full.txt)
+- [Stratacore](https://stratacore.tech)
+- Contact: mailto:marketing@stratacore.tech

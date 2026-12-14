@@ -1,0 +1,105 @@
+# CoreLogistics — Full Reference
+
+> CoreLogistics is a unified distribution site operations platform by Stratacore (`https://stratacore.tech`). It connects Control Tower, Gate & Yard, Warehouse Floor, and Driver Cab around one live operational record and live site map.
+
+Canonical URL: `%SITE_URL%/`
+Summary Index: `%SITE_URL%/llms.txt`
+Contact: `marketing@stratacore.tech`
+
+---
+
+## 1. Core Positioning & Problem Solved
+
+Most distribution centers operate on fragmented tools: spreadsheets or TMS boards in dispatch, separate logs at the gate, clipboards or isolated WMS screens on the warehouse floor, and phone calls or texts to drivers. CoreLogistics replaces those silos with a single operational record where the same trip, site, yard slot, dock door, and person mean the same thing in every app.
+
+Every station keeps task-specific screens sized for its environment (desk, gate booth/tablet, standing warehouse terminal/handheld, or truck cab) while updating one shared real-time picture.
+
+---
+
+## 2. Four Role-Built Stations & End-to-End Trip Handoff
+
+1. **Control Tower (Planners & Dispatchers)**
+   - Views: Live Site Map (Standard, Heat, Flow, 3D Twin, DVR Replay), Dispatch Pipeline (five-column workflow with waybill generation and instant operator nudges), Fleet (vehicles, drivers, maintenance, devices), Site Designer, and Analytics.
+   - Example handoff action: Planner dispatches a trip (e.g., `TRP-1050` on plate `NGT 4359`) from `DEP-N` to `WH-C`.
+
+2. **Gate & Yard (Yard Guards & Gate Operators)**
+   - Built for standing gate booths and tablets.
+   - Capabilities: Fast plate check-in and check-out, real-time yard slot (e.g., `P08`) and dock door (e.g., `DD1`) assignment, gate pass issuance, and automatic detention/overtime alerts with one-tap jockey or driver nudges.
+   - Sync: Check-in and dock assignments appear immediately in Control Tower and on the Warehouse Floor.
+
+3. **Warehouse Floor (Floor Leads & Receivers)**
+   - Built for standing floor terminals and handhelds with large touch targets.
+   - Workflows: Receive, Sort, Putaway, Pick & Stage, Load, and Stock.
+   - Capabilities: Open receipt reconciliation, SKU progress bars, handling unit (HU) staging, cold-chain monitoring, rack bin capacity tracking, and expiry watch.
+
+4. **Driver Cab (Fleet Drivers)**
+   - Built for mobile cab use.
+   - Capabilities: Turn-by-turn route view, geofenced stop status, dispatch instructions (e.g., reefer settings), digital waybill, problem reporting, and one-tap delivery confirmation with e-POD capture that closes the trip record across all stations.
+
+---
+
+## 3. Spatial Intelligence Tools
+
+### 3D Site Twin
+- Interactive Three.js 3D distribution yard and dock view driven directly by live yard and dock occupancy.
+- Click any truck or rack in 3D to inspect live status and contents.
+- Instant camera presets: Iso, Top, Yard, and Racks.
+
+### DVR Replay
+- Rewinds operational history on the site map at 1x, 4x, or 10x speed.
+- Turns every check-in, yard slot move, and dock turn into an auditable visual timeline.
+- Primary operational uses:
+  - Resolving carrier detention and demurrage disputes with exact check-in, yard, and dock timestamps instead of scrubbing hours of CCTV.
+  - Spotting recurring shift and gate bottlenecks during peak inbound waves.
+  - Accelerating shift handoffs and incident audits for incoming Control Tower planners.
+
+### Site Designer
+- No-code grid editor for modeling gates, dock doors, yard slots, staging lanes, offices, and storage racks.
+- Supports Ambient, Bulky, Cold chain, and Hazmat zones.
+- Saved layouts automatically derive addressable locations and rack capacities and update Control Tower, Gate, and 3D Site Twin together.
+
+---
+
+## 4. Agentic Copilot & Guardrails
+
+- **Live Monitoring**: Follows trip issues, updates, dispatches, departures, arrivals, stop handoffs, completions, and cancellations as they happen while keeping heartbeat, backlog, and failed jobs visible.
+- **Structured Proposals**: Every recommendation states severity, root cause, operational impact, and proposed effects (such as rescheduling an appointment or moving a dock).
+- **Safe 1-Click Apply**: Re-checks the underlying live facts before applying and rejects stale revisions if the yard state has moved on.
+- **Tightly Scoped Auto-Pilot**: Only low and medium severity appointment reschedules run automatically. Dock swaps and high or critical disruptions always stay on the recommendation card for Control Tower planner decision.
+- **Ask the Operation (Read-Only Chat)**: Planners can ask which trips are late, what needs attention, or which docks are free; answers cite the underlying operational records and link directly to Dispatch or Live Site.
+
+---
+
+## 5. Onboarding & Deployment Model
+
+CoreLogistics is configured around each client's physical yard geometry, dock rules, and shift handoffs rather than self-serve guesswork:
+
+1. **Operational Discovery**: Review current gate flow, dock schedule, warehouse receiving/picking steps, and fleet dispatch handoffs.
+2. **Site Map & Role Modeling**: Model physical yard slots, dock doors, staging zones, and rack layout in CoreLogistics Site Designer.
+3. **Guided Station Pilot**: Provision an isolated environment for planners, guards, floor leads, and drivers to validate live handoffs on real hardware.
+4. **Full Site Rollout**: Deploy production instance upon pilot sign-off and support ongoing site additions.
+
+---
+
+## 6. Frequently Asked Questions
+
+### What is CoreLogistics?
+CoreLogistics is a unified distribution site operations platform by Stratacore that runs Control Tower, Gate & Yard, Warehouse Floor, and Driver Cab on one shared live operational record.
+
+### How do Control Tower, Gate, Warehouse, and Driver stay in sync?
+Every station reads and writes to the same trip, yard slot, dock door, and handling-unit record in real time. When a gate operator checks in a truck or assigns Dock DD1, Control Tower, Warehouse Floor, and Driver Cab reflect the update immediately.
+
+### What is DVR Replay and how does it help resolve detention disputes?
+DVR Replay lets planners scrub backward through operational history at 1x, 4x, or 10x speed directly on the site map. It surfaces exact check-in, yard slot, and dock turn timestamps so teams can audit detention claims and shift bottlenecks without hunting through CCTV.
+
+### How do 3D Site Twin and Site Designer work together?
+Site Designer lets teams paint gates, dock doors, yard slots, staging lanes, and storage racks—including Ambient, Bulky, Cold chain, and Hazmat zones—without code. Saved layouts automatically derive addressable locations and update Control Tower, Gate, and the Three.js 3D Site Twin together.
+
+### What does the Agentic Copilot do, and can it move docks automatically?
+The Agentic Copilot monitors live trips and dock schedules, explains root cause and impact when disruptions occur, and proposes 1-Click Apply fixes that re-check live facts before committing. Auto-Pilot only executes low and medium appointment reschedules; dock swaps and high or critical disruptions always stay with Control Tower planners.
+
+### What devices and workstations does CoreLogistics support?
+CoreLogistics is web-based and adapts to each operator's workstation: desktop screens for Control Tower planners, tablets and booth terminals for Gate & Yard, handhelds or standing terminals for Warehouse Floor, and mobile devices in the Driver Cab.
+
+### How is CoreLogistics onboarded and deployed for a distribution site?
+Onboarding follows a four-stage consultation process: Operational Discovery, Site Map & Role Modeling in Site Designer, a Guided Station Pilot on real hardware, and Full Site Rollout. Every site is configured around its physical yard layout, dock count, and shift handoffs.

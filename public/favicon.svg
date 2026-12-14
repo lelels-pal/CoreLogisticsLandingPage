@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#08153b" />
+      <stop offset="100%" stop-color="#03091f" />
+    </linearGradient>
+    <linearGradient id="leftArc" x1="12" y1="12" x2="36" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#48b5ff" />
+      <stop offset="55%" stop-color="#1a6dff" />
+      <stop offset="100%" stop-color="#0b3fd6" />
+    </linearGradient>
+    <linearGradient id="rightArc" x1="52" y1="16" x2="28" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5ce1ff" />
+      <stop offset="60%" stop-color="#228bff" />
+      <stop offset="100%" stop-color="#0e4be0" />
+    </linearGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="45%" stop-color="#8be9ff" />
+      <stop offset="100%" stop-color="#1d8cff" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Rounded squircle container -->
+  <rect width="64" height="64" rx="16" fill="url(#bg)" />
+
+  <!-- Left "C" isometric shell -->
+  <path
+    d="M32 8L12 19.5V44.5L30 55V44.5L20.5 39V25L32 18.5L39.5 22.8V12.3L32 8Z"
+    fill="url(#leftArc)"
+  />
+
+  <!-- Right "L" / interlocking isometric shell -->
+  <path
+    d="M42.5 14L52 19.5V44.5L32 56V45.5L43.5 39V25L36 20.7L42.5 14Z"
+    fill="url(#rightArc)"
+  />
+
+  <!-- Subtle radial trace lines -->
+  <g stroke="#64d2ff" stroke-width="1.8" stroke-linecap="round" opacity="0.85">
+    <line x1="32" y1="22" x2="32" y2="26.5" />
+    <line x1="23.5" y1="27" x2="27.2" y2="29.2" />
+    <line x1="40.5" y1="27" x2="36.8" y2="29.2" />
+    <line x1="23.5" y1="37" x2="27.2" y2="34.8" />
+    <line x1="40.5" y1="37" x2="36.8" y2="34.8" />
+    <line x1="32" y1="42" x2="32" y2="37.5" />
+  </g>
+
+  <!-- Glowing core node -->
+  <circle cx="32" cy="32" r="9" fill="url(#coreGlow)" />
+  <circle cx="32" cy="32" r="4" fill="#ffffff" />
+</svg>

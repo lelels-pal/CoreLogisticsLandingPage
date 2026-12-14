@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>%SITE_URL%/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>%SITE_URL%/captures/tower-live-light.png</image:loc>
+      <image:title>CoreLogistics Control Tower Live Site Map</image:title>
+      <image:caption>Live distribution site map showing yard occupancy, active trips, and dock status.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>%SITE_URL%/captures/gate-light.png</image:loc>
+      <image:title>CoreLogistics Gate and Yard Check-In Station</image:title>
+      <image:caption>Gate check-in, yard slot assignment, dock grid, and detention alert console.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>%SITE_URL%/captures/warehouse-light.png</image:loc>
+      <image:title>CoreLogistics Warehouse Floor Execution Station</image:title>
+      <image:caption>Warehouse workflows for Receive, Sort, Putaway, Pick, Stage, Load, and Stock.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>%SITE_URL%/captures/driver-light.png</image:loc>
+      <image:title>CoreLogistics Driver Cab and e-POD Interface</image:title>
+      <image:caption>Cab-friendly route map, geofenced stops, digital waybill, and e-POD confirmation.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>%SITE_URL%/captures/tower-3d-light.png</image:loc>
+      <image:title>CoreLogistics 3D Site Twin</image:title>
+      <image:caption>Interactive Three.js 3D distribution yard and rack view synced to live site state.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>%SITE_URL%/captures/tower-dvr-light.png</image:loc>
+      <image:title>CoreLogistics DVR Replay</image:title>
+      <image:caption>Operational flight recorder timeline scrubbing yard and dock events at 1x, 4x, or 10x.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>%SITE_URL%/captures/tower-designer-light.png</image:loc>
+      <image:title>CoreLogistics Site Designer</image:title>
+      <image:caption>No-code distribution site grid editor for gates, docks, yard slots, and storage racks.</image:caption>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>%SITE_URL%/captures/poster-3d-twin.png</video:thumbnail_loc>
+      <video:title>CoreLogistics 3D Site Twin Walkthrough</video:title>
+      <video:description>Interactive Three.js 3D distribution yard and dock view driven by live yard and dock occupancy with Iso, Yard, Racks, and Top camera presets.</video:description>
+      <video:content_loc>%SITE_URL%/captures/reel-3d-twin.mp4</video:content_loc>
+      <video:duration>4</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>%SITE_URL%/captures/poster-dvr-replay.png</video:thumbnail_loc>
+      <video:title>CoreLogistics DVR Replay Operational Timeline</video:title>
+      <video:description>Rewind distribution site history on the live site map at 1x, 4x, or 10x speed to audit truck check-ins, yard moves, dock turns, and detention claims.</video:description>
+      <video:content_loc>%SITE_URL%/captures/reel-dvr-replay.mp4</video:content_loc>
+      <video:duration>3</video:duration>
+    </video:video>
+  </url>
+</urlset>

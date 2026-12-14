@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var saved = localStorage.getItem("corelogistics-landing:color-scheme");
+        if (saved === "light" || saved === "dark") {
+          document.querySelector('meta[name="color-scheme"]').content = saved;
+        }
+      } catch (e) {}
+    </script>
+    <title>CoreLogistics — Yard, Warehouse &amp; Fleet Operations Platform</title>
+    <meta
+      name="description"
+      content="Unify distribution site operations across Control Tower, Gate, Warehouse, and Driver on one live site map with 3D Site Twin, DVR Replay, and Agentic Copilot."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="Stratacore" />
+    <meta name="theme-color" content="#eaf1fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#050a15" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="%SITE_URL%/" />
+    <link rel="alternate" type="text/plain" href="%SITE_URL%/llms.txt" title="CoreLogistics LLM Summary" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/logo.jpg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CoreLogistics" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:title" content="CoreLogistics — Yard, Warehouse &amp; Fleet Operations Platform" />
+    <meta
+      property="og:description"
+      content="Unify distribution site operations across Control Tower, Gate, Warehouse, and Driver on one live site map with 3D Site Twin, DVR Replay, and Agentic Copilot."
+    />
+    <meta property="og:image" content="%SITE_URL%/captures/tower-live-light.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="800" />
+    <meta
+      property="og:image:alt"
+      content="CoreLogistics Control Tower live distribution site map showing yard occupancy, active trips, and dock status"
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CoreLogistics — Yard, Warehouse &amp; Fleet Operations Platform" />
+    <meta
+      name="twitter:description"
+      content="Unify distribution site operations across Control Tower, Gate, Warehouse, and Driver on one live site map with 3D Site Twin, DVR Replay, and Agentic Copilot."
+    />
+    <meta name="twitter:image" content="%SITE_URL%/captures/tower-live-light.png" />
+    <meta
+      name="twitter:image:alt"
+      content="CoreLogistics Control Tower live distribution site map showing yard occupancy, active trips, and dock status"
+    />
+
+    <!-- Preload hero LCP captures (WebP) -->
+    <link
+      rel="preload"
+      as="image"
+      href="/captures/tower-live-light.webp"
+      type="image/webp"
+      media="(prefers-color-scheme: light)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/captures/tower-live-dark.webp"
+      type="image/webp"
+      media="(prefers-color-scheme: dark)"
+      fetchpriority="high"
+    />
+
+    <!-- Non-blocking web fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      />
+      <style>
+        .gsap-reveal {
+          visibility: visible !important;
+        }
+      </style>
+    </noscript>
+
+    <!-- Structured Data (SEO, GEO & AEO) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "%SITE_URL%/#organization",
+            "name": "Stratacore",
+            "url": "https://stratacore.tech",
+            "email": "mailto:marketing@stratacore.tech",
+            "logo": "%SITE_URL%/logo.jpg",
+            "knowsAbout": [
+              "Distribution Site Operations",
+              "Yard Management Systems",
+              "Warehouse Execution Systems",
+              "Fleet Dispatch",
+              "3D Digital Twins",
+              "Operational DVR Replay",
+              "Agentic Logistics Copilot"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "%SITE_URL%/#website",
+            "url": "%SITE_URL%/",
+            "name": "CoreLogistics",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "%SITE_URL%/#organization"
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "%SITE_URL%/#webpage",
+            "url": "%SITE_URL%/",
+            "name": "CoreLogistics — Yard, Warehouse & Fleet Operations Platform",
+            "description": "Unify distribution site operations across Control Tower, Gate, Warehouse, and Driver on one live site map with 3D Site Twin, DVR Replay, and Agentic Copilot.",
+            "isPartOf": {
+              "@id": "%SITE_URL%/#website"
+            },
+            "about": {
+              "@id": "%SITE_URL%/#software"
+            },
+            "speakable": {
+              "@type": "SpeakableSpecification",
+              "cssSelector": [
+                "#what-it-does-heading",
+                "#what-it-does-summary",
+                "#faq-heading",
+                "#faq details p"
+              ]
+            },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "%SITE_URL%/captures/tower-live-light.png",
+              "width": 1280,
+              "height": 800
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "%SITE_URL%/#software",
+            "name": "CoreLogistics",
+            "applicationCategory": "BusinessApplication",
+            "applicationSubCategory": "Yard Management, Warehouse Execution, and Fleet Dispatch Software",
+            "operatingSystem": "Web (Desktop, Tablet, Mobile)",
+            "url": "%SITE_URL%/",
+            "description": "CoreLogistics runs distribution site operations across Control Tower, Gate & Yard, Warehouse Floor, and Driver Cab from one shared live operational record.",
+            "creator": {
+              "@id": "%SITE_URL%/#organization"
+            },
+            "screenshot": [
+              "%SITE_URL%/captures/tower-live-light.png",
+              "%SITE_URL%/captures/gate-light.png",
+              "%SITE_URL%/captures/warehouse-light.png",
+              "%SITE_URL%/captures/driver-light.png",
+              "%SITE_URL%/captures/tower-3d-light.png",
+              "%SITE_URL%/captures/tower-dvr-light.png",
+              "%SITE_URL%/captures/tower-designer-light.png"
+            ],
+            "featureList": [
+              "Control Tower Live Site Map",
+              "Five-Column Dispatch Pipeline",
+              "Gate & Yard Check-In",
+              "Warehouse Floor Execution",
+              "Driver Cab & e-POD",
+              "3D Site Twin",
+              "DVR Replay",
+              "Site Designer",
+              "Agentic Copilot"
+            ]
+          },
+          {
+            "@type": "HowTo",
+            "@id": "%SITE_URL%/#onboarding",
+            "name": "How CoreLogistics is onboarded for a distribution site",
+            "description": "Every distribution site is configured through a four-stage consultation around its yard geometry, dock rules, and shift handoffs.",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "position": 1,
+                "name": "Operational Discovery",
+                "text": "Walk through your current gate flow, dock schedule, warehouse receiving and picking steps, and fleet dispatch handoffs to identify bottlenecks."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 2,
+                "name": "Site Map & Role Modeling",
+                "text": "Model your physical yard slots, dock doors, staging zones, and rack layout directly inside CoreLogistics Site Designer."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 3,
+                "name": "Guided Station Pilot",
+                "text": "Provision an isolated environment for planners, guards, floor leads, and drivers to validate live handoffs on real hardware."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 4,
+                "name": "Full Site Rollout",
+                "text": "Deploy your production instance after pilot workflow sign-off and support ongoing site additions."
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "%SITE_URL%/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is CoreLogistics?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "CoreLogistics is a unified distribution site operations platform by Stratacore that runs Control Tower, Gate & Yard, Warehouse Floor, and Driver Cab on one shared live operational record."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do Control Tower, Gate, Warehouse, and Driver stay in sync?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Every station reads and writes to the same trip, yard slot, dock door, and handling-unit record in real time. When a gate operator checks in a truck or assigns Dock DD1, Control Tower, Warehouse Floor, and Driver Cab reflect the update immediately."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is DVR Replay and how does it help resolve detention disputes?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "DVR Replay lets planners scrub backward through operational history at 1x, 4x, or 10x speed directly on the site map. It surfaces exact check-in, yard slot, and dock turn timestamps so teams can audit detention claims and shift bottlenecks without hunting through CCTV."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do 3D Site Twin and Site Designer work together?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Site Designer lets teams paint gates, dock doors, yard slots, staging lanes, and storage racks—including Ambient, Bulky, Cold chain, and Hazmat zones—without code. Saved layouts automatically derive addressable locations and update Control Tower, Gate, and the Three.js 3D Site Twin together."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does the Agentic Copilot do, and can it move docks automatically?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The Agentic Copilot monitors live trips and dock schedules, explains root cause and impact when disruptions occur, and proposes 1-Click Apply fixes that re-check live facts before committing. Auto-Pilot only executes low and medium appointment reschedules; dock swaps and high or critical disruptions always stay with Control Tower planners."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What devices and workstations does CoreLogistics support?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "CoreLogistics is web-based and adapts to each operator's workstation: desktop screens for Control Tower planners, tablets and booth terminals for Gate & Yard, handhelds or standing terminals for Warehouse Floor, and mobile devices in the Driver Cab."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is CoreLogistics onboarded and deployed for a distribution site?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Onboarding follows a four-stage consultation process: Operational Discovery, Site Map & Role Modeling in Site Designer, a Guided Station Pilot on real hardware, and Full Site Rollout. Every site is configured around its physical yard layout, dock count, and shift handoffs."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "VideoObject",
+            "@id": "%SITE_URL%/#video-3d-twin",
+            "name": "CoreLogistics 3D Site Twin Walkthrough",
+            "description": "Interactive Three.js 3D distribution yard and dock view driven by live yard and dock occupancy with Iso, Yard, Racks, and Top camera presets.",
+            "thumbnailUrl": "%SITE_URL%/captures/poster-3d-twin.png",
+            "uploadDate": "2026-11-25T21:55:00+08:00",
+            "duration": "PT4S",
+            "contentUrl": "%SITE_URL%/captures/reel-3d-twin.mp4",
+            "publisher": {
+              "@id": "%SITE_URL%/#organization"
+            }
+          },
+          {
+            "@type": "VideoObject",
+            "@id": "%SITE_URL%/#video-dvr-replay",
+            "name": "CoreLogistics DVR Replay Operational Timeline",
+            "description": "Rewind distribution site history on the live site map at 1x, 4x, or 10x speed to audit truck check-ins, yard moves, dock turns, and detention claims.",
+            "thumbnailUrl": "%SITE_URL%/captures/poster-dvr-replay.png",
+            "uploadDate": "2026-11-25T21:56:00+08:00",
+            "duration": "PT3S",
+            "contentUrl": "%SITE_URL%/captures/reel-dvr-replay.mp4",
+            "publisher": {
+              "@id": "%SITE_URL%/#organization"
+            }
+          },
+          {
+            "@type": "DefinedTermSet",
+            "@id": "%SITE_URL%/#glossary",
+            "name": "CoreLogistics Operational Concepts",
+            "hasDefinedTerm": [
+              {
+                "@type": "DefinedTerm",
+                "name": "Control Tower",
+                "description": "Desktop command workspace where planners dispatch trips, monitor the live site map, manage fleet assets, design site layouts, and review operational analytics."
+              },
+              {
+                "@type": "DefinedTerm",
+                "name": "3D Site Twin",
+                "description": "Interactive Three.js spatial view of a distribution yard, dock doors, trailers, and storage racks driven directly by live site occupancy."
+              },
+              {
+                "@type": "DefinedTerm",
+                "name": "DVR Replay",
+                "description": "Visual operational flight recorder that rewinds yard and dock events on the site map at 1x, 4x, or 10x speed for detention audits and shift handoffs."
+              },
+              {
+                "@type": "DefinedTerm",
+                "name": "Site Designer",
+                "description": "No-code grid editor for modeling gates, dock doors, yard slots, staging lanes, offices, and storage racks across Ambient, Bulky, Cold chain, and Hazmat zones."
+              },
+              {
+                "@type": "DefinedTerm",
+                "name": "Agentic Copilot",
+                "description": "Operational assistant in Control Tower that detects trip and dock disruptions, explains root causes and impacts, proposes 1-Click Apply fixes, and supports read-only record-cited Q&A."
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
