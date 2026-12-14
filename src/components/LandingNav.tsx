@@ -6,11 +6,8 @@ import { subscribeColorSchemeStorage, toggleColorScheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
-  { href: "#product-film", id: "product-film", label: "Film" },
   { href: "#what-it-does", id: "what-it-does", label: "Overview" },
   { href: "#interactive-tour", id: "interactive-tour", label: "How It Interacts" },
-  { href: "#spatial-tools", id: "spatial-tools", label: "3D & DVR" },
-  { href: "#copilot", id: "copilot", label: "Copilot" },
   { href: "#onboarding", id: "onboarding", label: "Onboarding" },
   { href: "#faq", id: "faq", label: "FAQ" },
   { href: "#consultation", id: "consultation", label: "Consultation" },
